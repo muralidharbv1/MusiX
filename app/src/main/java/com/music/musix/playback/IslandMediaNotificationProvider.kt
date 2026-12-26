@@ -26,8 +26,10 @@ class IslandMediaNotificationProvider(
     context: Context,
     channelId: String,
     @StringRes channelNameResId: Int,
-    @DrawableRes smallIconResId: Int,
+    @DrawableRes private val smallIconResId: Int,
 ) : MediaNotification.Provider {
+
+    private val appContext = context.applicationContext ?: context
 
     private val delegate = DefaultMediaNotificationProvider.Builder(context)
         .setChannelId(channelId)
@@ -93,6 +95,15 @@ class IslandMediaNotificationProvider(
                 extras.remove(EXTRA_REQUEST_PROMOTED_ONGOING)
             }
         }
+
+        VivoOriginIsland.sync(
+            context = appContext,
+            mediaSession = mediaSession,
+            smallIconResId = smallIconResId,
+            isActivePlayback = isActivePlayback,
+            fallbackTitle = extras.getCharSequence(Notification.EXTRA_TITLE),
+            fallbackContent = extras.getCharSequence(Notification.EXTRA_TEXT),
+        )
     }
 
     private companion object {
