@@ -1270,11 +1270,12 @@ class PlaybackService : MediaLibraryService() {
         QualityUpgrade.forgetLastSession()
 
         setMediaNotificationProvider(
-            DefaultMediaNotificationProvider.Builder(this)
-                .setChannelId(CHANNEL_ID)
-                .setChannelName(R.string.playback_channel_name)
-                .build()
-                .apply { setSmallIcon(R.drawable.ic_notification_logo) },
+            IslandMediaNotificationProvider(
+                context = this,
+                channelId = CHANNEL_ID,
+                channelNameResId = R.string.playback_channel_name,
+                smallIconResId = R.drawable.ic_notification_logo,
+            ),
         )
 
         // Both the player screen and notification route their Shuffle command
